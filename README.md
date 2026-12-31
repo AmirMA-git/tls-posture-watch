@@ -12,14 +12,20 @@
 
 ---
 
+## Live CLI Posture Preview
+
+<p align="center">
+  <img src="docs/cli-preview.svg" alt="TLS Posture Watch CLI Output" width="100%" />
+</p>
+
 ## Quick Start
 
 ```bash
 git clone https://github.com/AmirMA-git/tls-posture-watch.git
 cd tls-posture-watch
 
-# Verify certificate expiry & security headers on your own production domains
-python3 tls_watch.py --host am-alimadadi.com --warn-days 21
+# Verify certificate expiry, security headers & export Prometheus gauge
+python3 tls_watch.py --host am-alimadadi.com --warn-days 21 --prom-out tls_posture.prom
 
 # Run unit tests
 python3 -m unittest discover -s tests -v
