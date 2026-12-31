@@ -96,6 +96,7 @@ def main() -> int:
     parser.add_argument("--host", action="append", required=True, help="Owned HTTPS hostname to inspect (repeatable)")
     parser.add_argument("--warn-days", type=int, default=21, help="Exit code 2 if cert expires within N days")
     parser.add_argument("--json-out", help="Optional JSON report path")
+    parser.add_argument("--prom-out", help="Optional Prometheus textfile metrics output path")
     args = parser.parse_args()
 
     results = [inspect_endpoint(h) for h in args.host]
@@ -111,6 +112,9 @@ def main() -> int:
     if args.json_out:
         with open(args.json_out, "w", encoding="utf-8") as fh:
             json.dump([asdict(r) for r in results], fh, indent=2)
+    if args.prom_out:
+        with open(args.prom_out, "w", encoding="utf-8") as fh:
+            fh.write(render_prometheus(results))
     return 2 if expiring else 0
 
 
