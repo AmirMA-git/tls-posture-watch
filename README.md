@@ -8,9 +8,13 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-B66D77?style=flat-square" alt="MIT License" /></a>
 </p>
 
-**Zero-dependency defensive TLS certificate expiration, protocol version, and HTTP security header monitor (`HSTS`, `CSP`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`) for owned production web services.**
+Stdlib-only TLS certificate expiry, protocol version, and HTTP security header monitor (`HSTS`, `CSP`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`) for owned web endpoints.
 
 ---
+
+## Background
+
+Expired certificates and silently dropped security headers after proxy changes are common causes of avoidable incidents. `tls-posture-watch` checks owned HTTPS hosts on a cron schedule or inside CI, assigns an `A`–`F` posture grade, exits with code `2` when a certificate enters the `--warn-days` window or negotiates deprecated TLS, and writes JSON or Prometheus `node_exporter` gauges via `--prom-out`.
 
 ## Live CLI Posture Preview
 
@@ -24,7 +28,7 @@
 git clone https://github.com/AmirMA-git/tls-posture-watch.git
 cd tls-posture-watch
 
-# Verify certificate expiry, security headers & export Prometheus gauge
+# Check certificate expiry, headers, and export Prometheus gauge
 python3 tls_watch.py --host am-alimadadi.com --warn-days 21 --prom-out tls_posture.prom
 
 # Run unit tests
@@ -33,4 +37,4 @@ python3 -m unittest discover -s tests -v
 
 ## License
 
-Released under the [MIT License](LICENSE). Maintained by [Amir M. Alimadadi](https://am-alimadadi.com).
+MIT License. See [LICENSE](LICENSE). Maintained by [Amir M. Alimadadi](https://am-alimadadi.com).
